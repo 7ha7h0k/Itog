@@ -1,0 +1,46 @@
+<UserControl x:Class="ChudoObuv.Views.ProductView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid Margin="24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="340"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" BorderBrush="{StaticResource AccentBrush}" BorderThickness="1" CornerRadius="4"
+                    VerticalAlignment="Top" Padding="6">
+                <Image x:Name="ProductImage" Stretch="Uniform" MaxHeight="320"/>
+            </Border>
+
+            <StackPanel Grid.Column="1" Margin="24,0,0,0">
+                <TextBlock x:Name="ManufacturerText" FontSize="16" Foreground="#555555"/>
+                <TextBlock x:Name="NameText" FontSize="26" FontWeight="Bold" TextWrapping="Wrap" Margin="0,2,0,8"/>
+                <TextBlock x:Name="CategoryText" FontSize="16" Margin="0,2"/>
+                <TextBlock x:Name="PriceText" FontSize="24" FontWeight="SemiBold" Margin="0,8"/>
+                <TextBlock x:Name="CompositionText" TextWrapping="Wrap" Margin="0,4"/>
+                <TextBlock x:Name="DescriptionText" TextWrapping="Wrap" Margin="0,4"/>
+
+                <Border Background="{StaticResource SecondaryBackgroundBrush}" CornerRadius="4" Padding="12" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock x:Name="SizeRangeText" TextWrapping="Wrap" Margin="0,2"/>
+                        <TextBlock x:Name="AvailableSizesText" TextWrapping="Wrap" Margin="0,2"/>
+
+                        <StackPanel x:Name="OrderPanel" Margin="0,10,0,0">
+                            <WrapPanel>
+                                <TextBlock Text="Размер:" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                <ComboBox x:Name="SizeComboBox" Width="190" DisplayMemberPath="DisplayText"/>
+                                <TextBlock Text="Количество:" VerticalAlignment="Center" Margin="12,0,4,0"/>
+                                <Button Content="−" Click="DecreaseButton_Click" Padding="10,2" Style="{StaticResource SecondaryButton}"/>
+                                <TextBox x:Name="QuantityTextBox" Width="56" MaxLength="3" Text="1" TextAlignment="Center"
+                                         PreviewTextInput="QuantityTextBox_PreviewTextInput"/>
+                                <Button Content="+" Click="IncreaseButton_Click" Padding="10,2" Style="{StaticResource SecondaryButton}"/>
+                            </WrapPanel>
+                            <Button Content="Добавить в заказ" Click="AddToCartButton_Click" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

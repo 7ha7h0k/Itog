@@ -1,0 +1,40 @@
+<UserControl x:Class="ChudoObuv.Views.OrderDetailsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="{StaticResource SecondaryBackgroundBrush}" CornerRadius="4" Padding="10" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock x:Name="OrderText" FontSize="20" FontWeight="Bold" Margin="4,0,0,4"/>
+                <TextBlock x:Name="ClientText" FontSize="16" Margin="4,0,0,4"/>
+                <WrapPanel>
+                    <TextBlock Text="Дата заказа:" FontSize="16" VerticalAlignment="Center" Margin="4,0"/>
+                    <TextBlock x:Name="DateText" FontSize="16" VerticalAlignment="Center" Margin="4,0"/>
+                    <DatePicker x:Name="OrderDatePicker" Width="160" Visibility="Collapsed"/>
+                    <Button x:Name="SaveDateButton" Content="Сохранить дату" Click="SaveDateButton_Click" Visibility="Collapsed"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <DataGrid x:Name="LinesGrid" Grid.Row="1">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Модель" Binding="{Binding ProductTitle}" Width="*"/>
+                <DataGridTextColumn Header="Размер" Binding="{Binding SizeText}" Width="90"/>
+                <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="110"/>
+                <DataGridTextColumn Header="Цена за пару" Binding="{Binding UnitPriceText}" Width="140"/>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding LineTotalText}" Width="140"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <DockPanel Grid.Row="2" Margin="0,10,0,0">
+            <Button x:Name="DeleteLineButton" DockPanel.Dock="Right" Content="Удалить позицию"
+                    Click="DeleteLineButton_Click" Visibility="Collapsed" Style="{StaticResource SecondaryButton}"/>
+            <TextBlock x:Name="TotalText" FontSize="20" FontWeight="Bold" VerticalAlignment="Center" Margin="4,0"/>
+        </DockPanel>
+    </Grid>
+</UserControl>
